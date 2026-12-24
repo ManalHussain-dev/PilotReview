@@ -227,11 +227,12 @@ The Cypress tests mock API responses, so the backend and MongoDB are not require
 
 ### 7. Deploying to Vercel
 
-The repository is configured as one Vercel project: Vercel serves the Vite frontend
-and sends `/api/*` requests to the Express serverless function.
+The repository is configured as one Vercel Services project with separate Vite
+frontend and Express backend services, routed on the same deployment origin.
 
 1. Import this repository into Vercel and leave the project root set to the repository
-   root. The build and output settings are read from `vercel.json`.
+   root. Choose the **Services** application preset; service build and routing settings
+   are read from `vercel.json`.
 2. In **Project Settings > Environment Variables**, add:
    - `MONGO_URI`: your production MongoDB connection string.
    - `JWT_SECRET`: a private random secret of at least 32 characters.
@@ -250,10 +251,10 @@ and sends `/api/*` requests to the Express serverless function.
    privilege database access.
 
 The API and frontend share the same origin, so the frontend uses relative `/api`
-requests and needs no separate API URL. Vercel serverless functions are not persistent
+requests and needs no separate API URL. Vercel serverless services are not persistent
 servers: the app's in-memory Server-Sent Events connections and event history are not
-reliable across function instances, and long-lived real-time streams may be terminated
-by function limits.
+reliable across instances, and long-lived real-time streams may be terminated by
+function limits.
 
 ---
 
